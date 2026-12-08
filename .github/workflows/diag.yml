@@ -6,6 +6,7 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
           UA="Mozilla/5.0 (Linux; Android 11; TV) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
           {
@@ -14,6 +15,8 @@ jobs:
           done
           echo "== playlist feed"; curl -s -A "$UA" -o p.xml -w "%{http_code}\n" "https://www.youtube.com/feeds/videos.xml?playlist_id=UULsooMJoIpl_7ux2jvdPB-Q"; grep -c "<entry>" p.xml
           echo "== handle"; curl -sL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" -H "Cookie: CONSENT=YES+1; SOCS=CAI" -o h.html -w "%{http_code} %{url_effective}\n" "https://www.youtube.com/@SuperSimpleSongs"; grep -o 'rel="canonical" href="[^"]*"' h.html | head -2; grep -o '"externalId":"[^"]*"' h.html | head -1
+          pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null 2>&1
+          echo "== chrome embed test"; python tools/yt-check.py
           echo "== thumb"; curl -s -o /dev/null -w "%{http_code}\n" https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg
           } > diag.txt 2>&1
           cat diag.txt

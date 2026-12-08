@@ -1,8 +1,10 @@
 # Chaînes Enfant — lecteur YouTube verrouillé pour Android TV
 
-L'application ne lit que les chaînes (ou playlists) que vous avez choisies.
-L'enfant n'a aucun bouton : toutes les touches de la télécommande sont ignorées (sauf le volume),
-le retour ne quitte pas l'application, et la page YouTube n'est jamais affichée.
+L'application affiche une grille de vidéos façon YouTube, uniquement avec les chaînes (ou playlists) que vous avez choisies.
+Haut/bas/gauche/droite pour naviguer (onglets en haut = une chaîne chacun), OK pour lire,
+OK = pause, gauche/droite = ±10 s, Retour = revenir à la grille.
+Pas de recherche, pas de recommandations, pas de sortie vers YouTube : le retour ne quitte pas l'application.
+Les vidéos viennent des flux RSS publics des chaînes (les 15 plus récentes de chacune).
 
 ## Compiler l'APK
 

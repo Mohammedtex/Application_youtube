@@ -213,7 +213,7 @@ public class MainActivity extends Activity {
                 @Override
                 public void run() {
                     if (errors >= 8) {
-                        showBanner("Lecture impossible (erreur " + code + "). Nouvelle tentative…");
+                        showBanner("Lecture impossible (erreur " + code + ").");
                     } else if (mode == PLAY) {
                         hideBanner();
                     }
@@ -226,27 +226,60 @@ public class MainActivity extends Activity {
         return "https://" + getPackageName();
     }
 
+    private int loadGen = 0;
+
     private void startPlayer() {
         mode = PLAY;
         setupView.setVisibility(View.GONE);
-        List<Prefs.Source> src = prefs.sources();
+        final List<Prefs.Source> src = prefs.sources();
+        final int gen = ++loadGen;
         if (src.isEmpty()) {
             web.loadDataWithBaseURL(null, "<html><body style='background:#000'></body></html>",
                     "text/html", "utf-8", null);
             showBanner("Aucune chaîne configurée.\nTapez votre code secret pour en ajouter.");
             return;
         }
-        hideBanner();
-        try {
-            JSONArray arr = new JSONArray();
-            for (Prefs.Source s : src) {
-                JSONObject o = new JSONObject();
-                o.put("n", s.name);
-                o.put("p", s.playlistId());
-                arr.put(o);
+        web.loadDataWithBaseURL(null, "<html><body style='background:#0f0f0f'></body></html>",
+                "text/html", "utf-8", null);
+        showBanner("Chargement des vidéos…");
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                String json;
+                try {
+                    json = Feed.load(src);
+                } catch (Exception e) {
+                    json = "{\"sources\":[],\"videos\":[],\"failed\":1}";
+                }
+                final String data = json;
+                ui.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (gen != loadGen || mode == SETUP) return;
+                        showFeed(data);
+                    }
+                });
             }
+        }, "feed-load").start();
+    }
+
+    private void showFeed(String data) {
+        try {
+            JSONObject o = new JSONObject(data);
+            if (o.getJSONArray("videos").length() == 0) {
+                showBanner("Impossible de charger les vidéos.\nVérifiez Internet. Nouvelle tentative dans 20 s…");
+                final int gen = loadGen;
+                ui.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (gen == loadGen && mode == PLAY) startPlayer();
+                    }
+                }, 20000);
+                return;
+            }
+            hideBanner();
             String html = readAsset("player.html")
-                    .replace("__SOURCES__", arr.toString())
+                    .replace("__DATA__", data.replace("</", "<\\/"))
                     .replace("__ORIGIN__", origin());
             web.loadDataWithBaseURL(origin() + "/", html, "text/html", "utf-8", null);
         } catch (Exception e) {
@@ -289,9 +322,13 @@ public class MainActivity extends Activity {
             }
             return super.dispatchKeyEvent(e);
         }
-        if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) {
+        if (mode == PLAY && kc == KeyEvent.KEYCODE_BACK) {
+            if (e.getAction() == KeyEvent.ACTION_UP) sendToPage("B");
+            return true;
+        }
+        if (e.getAction() == KeyEvent.ACTION_DOWN && (e.getRepeatCount() == 0 || isArrow(kc))) {
             if (mode == SETUP) setupKey(kc);
-            else playKey(kc);
+            else playKey(kc, e.getRepeatCount() == 0);
         }
         return true; // tout est consommé : l'enfant ne peut rien déclencher
     }
@@ -318,9 +355,20 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void playKey(int kc) {
+    private static boolean isArrow(int kc) {
+        return kc == KeyEvent.KEYCODE_DPAD_UP || kc == KeyEvent.KEYCODE_DPAD_DOWN
+                || kc == KeyEvent.KEYCODE_DPAD_LEFT || kc == KeyEvent.KEYCODE_DPAD_RIGHT;
+    }
+
+    private void sendToPage(String k) {
+        web.evaluateJavascript("try{K('" + k + "')}catch(e){}", null);
+    }
+
+    private void playKey(int kc, boolean first) {
         String t = token(kc);
         if (t == null) return;
+        sendToPage(t);
+        if (!first) return; // touche maintenue : on navigue, mais ça ne compte pas pour le code secret
         long now = SystemClock.uptimeMillis();
         if (now - lastKey > 4000) keyBuf.setLength(0);
         lastKey = now;
@@ -345,7 +393,7 @@ public class MainActivity extends Activity {
         firstSeq = null;
         setupBuf.setLength(0);
         hideBanner();
-        web.evaluateJavascript("try{player.pauseVideo()}catch(e){}", null);
+        web.evaluateJavascript("try{pauseAll()}catch(e){}", null);
         renderSetup("Créez votre code secret.\n\nAppuyez sur " + CODE_MIN + " à " + CODE_MAX
                 + " touches de la télécommande\n(haut, bas, gauche, droite, OK ou chiffres).");
         setupView.setVisibility(View.VISIBLE);
@@ -466,7 +514,7 @@ public class MainActivity extends Activity {
     private void openMenu() {
         mode = MENU;
         keyBuf.setLength(0);
-        web.evaluateJavascript("try{player.pauseVideo()}catch(e){}", null);
+        web.evaluateJavascript("try{pauseAll()}catch(e){}", null);
         String code = String.format(Locale.ROOT, "%04d", new SecureRandom().nextInt(10000));
         String info;
         try {
@@ -498,7 +546,7 @@ public class MainActivity extends Activity {
             startPlayer();
         } else {
             mode = PLAY;
-            web.evaluateJavascript("try{player.playVideo()}catch(e){}", null);
+            web.evaluateJavascript("try{resumeAll()}catch(e){}", null);
         }
     }
 

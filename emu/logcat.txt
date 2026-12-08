@@ -1,80 +1,105 @@
-12-08 18:29:40.048  1190  2191 I anhw    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
-12-08 18:29:41.092   495   537 D ArtManagerInternalImpl: /data/misc/iorapd/com.kidtv.safe/1/com.kidtv.safe.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
-12-08 18:29:41.092   495   537 I ActivityTaskManager: Displayed com.kidtv.safe/.MainActivity: +2s410ms
-12-08 18:29:41.792   495  1798 I ActivityManager: Force stopping com.kidtv.safe appid=10167 user=0: from pid 3699
-12-08 18:29:41.795   495  1798 I ActivityManager: Killing 2767:com.kidtv.safe/u0a167 (adj 0): stop com.kidtv.safe due to from pid 3699
-12-08 18:29:41.807   495  1798 W ActivityTaskManager: Force removing ActivityRecord{48fc1cb u0 com.kidtv.safe/.MainActivity t9 f}}: app died, no saved state
-12-08 18:29:41.819  2859  2859 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-08 18:29:41.842   495  1798 I ActivityManager: Killing 2859:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i0 (adj 0): isolated not needed
-12-08 18:29:42.579   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{3ff641d com.google.android.googlequicksearchbox/10123} BLOCKED
-12-08 18:29:42.579   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{faca692 com.google.android.apps.messaging/10146} BLOCKED
-12-08 18:29:42.579   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{929d6c8 com.android.camera2/10133} BLOCKED
-12-08 18:29:42.579   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{e2f9863 com.google.android.gm/10135} BLOCKED
-12-08 18:29:42.579   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{cf19361 com.google.android.apps.docs/10136} BLOCKED
-12-08 18:29:42.580   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{bc97e86 com.google.android.partnersetup/10116} BLOCKED
-12-08 18:29:42.580   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{866311d com.google.android.calendar/10144} BLOCKED
-12-08 18:29:43.084   495  1280 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.kidtv.safe/.MainActivity} from uid 2000
-12-08 18:29:43.125   495   539 I ActivityManager: Start proc 3873:com.kidtv.safe/u0a167 for pre-top-activity {com.kidtv.safe/com.kidtv.safe.MainActivity}
-12-08 18:29:43.189  3873  3873 I com.kidtv.safe: Late-enabling -Xcheck:jni
-12-08 18:29:43.199  3873  3873 I com.kidtv.safe: Unquickening 12 vdex files!
-12-08 18:29:43.216  3873  3873 W com.kidtv.safe: Unexpected CPU variant for X86 using defaults: x86_64
-12-08 18:29:43.376  3873  3873 I com.kidtv.safe: The ClassLoaderContext is a special shared library.
-12-08 18:29:43.395  3873  3873 I com.kidtv.safe: The ClassLoaderContext is a special shared library.
-12-08 18:29:43.532   495   539 I ActivityManager: Start proc 3925:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.kidtv.safe/org.chromium.content.app.SandboxedProcessService0:0}
-12-08 18:29:43.557  3873  3873 I TetheringManager: registerTetheringEventCallback:com.kidtv.safe
-12-08 18:29:43.567  3873  3941 W chromium: [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
-12-08 18:29:43.689  3873  3940 W com.kidtv.safe: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (greylist, reflection, allowed)
-12-08 18:29:44.385  3122  3180 W .apps.messagin: Verification of void org.chromium.net.impl.CronetLibraryLoader.a(java.lang.Runnable) took 227.605ms (127.41 bytecodes/s) (1112B approximate peak alloc)
-12-08 18:29:45.394  3873  3893 I com.kidtv.safe: Background young concurrent copying GC freed 69799(3554KB) AllocSpace objects, 37(1536KB) LOS objects, 89% free, 2835KB/26MB, paused 922us total 178.310ms
-12-08 18:29:47.064   495   537 D ArtManagerInternalImpl: /data/misc/iorapd/com.kidtv.safe/1/com.kidtv.safe.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
-12-08 18:29:47.065   495   537 I ActivityTaskManager: Displayed com.kidtv.safe/.MainActivity: +1s319ms
-12-08 18:29:51.197   495  1793 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{e2f9863 com.google.android.gm/10135} BLOCKED
-12-08 18:29:51.416   426  3867 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.kidtv.safe/1/com.kidtv.safe.MainActivity/raw_traces/1796754590859529970.perfetto_trace.pb
-12-08 18:29:51.750   495   539 I ActivityManager: Start proc 4455:com.android.chrome/u0a132 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
-12-08 18:29:52.638  4455  4479 W .android.chrom: Long monitor contention with owner CrAsyncTask #1 (4513) at boolean hj.g(java.lang.String)(chromium-TrichromeChromeGoogle.aab-stable-410410686:13) waiters=0 in boolean hj.g(java.lang.String) for 492ms
-12-08 18:29:52.939   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{15c4f4 com.google.android.youtube/10147} BLOCKED
-12-08 18:29:52.939   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{3ff641d com.google.android.googlequicksearchbox/10123} BLOCKED
-12-08 18:29:52.940   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{faca692 com.google.android.apps.messaging/10146} BLOCKED
-12-08 18:29:52.940   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{e2f9863 com.google.android.gm/10135} BLOCKED
-12-08 18:29:52.940   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{a443c60 com.google.android.setupwizard/10115} BLOCKED
-12-08 18:29:52.940   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{bb32519 com.google.android.apps.wellbeing/10113} BLOCKED
-12-08 18:29:52.940   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{42180e3 com.google.android.apps.maps/10134} BLOCKED
-12-08 18:29:52.940   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{be6e55f com.google.android.videos/10143} BLOCKED
-12-08 18:29:52.940   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{1accbac com.google.android.apps.photos/10137} BLOCKED
-12-08 18:29:52.940   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{ec8c1c com.google.android.projection.gearhead/10117} BLOCKED
-12-08 18:30:03.695   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{be6e55f com.google.android.videos/10143} BLOCKED
-12-08 18:30:13.385  5583  5583 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-08 18:30:13.392  5583  5583 I AndroidRuntime: Using default boot image
-12-08 18:30:13.392  5583  5583 I AndroidRuntime: Leaving lock profiling enabled
-12-08 18:30:13.511  5583  5583 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-08 18:30:13.532  5583  5583 D AndroidRuntime: Shutting down VM
-12-08 18:30:13.594  3873  3873 I chromium: [INFO:CONSOLE(148)] "Unrecognized feature: 'clipboard-write'.", source: https://www.youtube.com/s/player/65ba00d2/www-widgetapi.vflset/www-widgetapi.js (148)
-12-08 18:30:13.594  3873  3873 I chromium: [INFO:CONSOLE(148)] "Unrecognized feature: 'picture-in-picture'.", source: https://www.youtube.com/s/player/65ba00d2/www-widgetapi.vflset/www-widgetapi.js (148)
-12-08 18:30:13.594  3873  3873 I chromium: [INFO:CONSOLE(148)] "Unrecognized feature: 'web-share'.", source: https://www.youtube.com/s/player/65ba00d2/www-widgetapi.vflset/www-widgetapi.js (148)
-12-08 18:30:15.151  3873  3873 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&origin=https%3A%2F%2Fcom.kidtv.safe&enablejsapi=1&widgetid=1&forigin=https%3A%2F%2Fcom.kidtv.safe%2F&aoriginsup=1&vf=6 (0)
-12-08 18:30:15.361  3873  3873 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&origin=https%3A%2F%2Fcom.kidtv.safe&enablejsapi=1&widgetid=1&forigin=https%3A%2F%2Fcom.kidtv.safe%2F&aoriginsup=1&vf=6 (0)
-12-08 18:30:15.870  3873  3873 E chromium: [ERROR:web_contents_delegate.cc(218)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
-12-08 18:30:15.870  3873  3873 E chromium: [ERROR:web_contents_delegate.cc(218)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
-12-08 18:30:16.087  3873  3873 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&origin=https%3A%2F%2Fcom.kidtv.safe&enablejsapi=1&widgetid=1&forigin=https%3A%2F%2Fcom.kidtv.safe%2F&aoriginsup=1&vf=6 (0)
-12-08 18:30:22.007   495  5644 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~H9uMZNJ3BM5bDF2PnBb6Qw==/com.kidtv.safe-KSLLespAwXDgMS5EU5rOzw==/base.apk pkg=com.kidtv.safe isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~H9uMZNJ3BM5bDF2PnBb6Qw==/com.kidtv.safe-KSLLespAwXDgMS5EU5rOzw==/oat classLoaderContext=PCL[]{}
-12-08 18:30:22.008   425   425 V installd: DexInv: --- BEGIN '/data/app/~~H9uMZNJ3BM5bDF2PnBb6Qw==/com.kidtv.safe-KSLLespAwXDgMS5EU5rOzw==/base.apk' ---
-12-08 18:30:22.017  5649  5649 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~H9uMZNJ3BM5bDF2PnBb6Qw==/com.kidtv.safe-KSLLespAwXDgMS5EU5rOzw== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
-12-08 18:30:22.050   425   425 V installd: DexInv: --- END '/data/app/~~H9uMZNJ3BM5bDF2PnBb6Qw==/com.kidtv.safe-KSLLespAwXDgMS5EU5rOzw==/base.apk' (success) ---
-12-08 18:30:22.132   495  5644 I BackgroundDexOptService: Pinning optimized code {android, com.kidtv.safe}
-12-08 18:30:22.137   495  5644 D IorapForwardingService: onPackagesUpdated: com.kidtv.safe
-12-08 18:30:22.683   495   555 I AppsFilter: interaction: PackageSetting{d2e56c7 com.kidtv.safe/10167} -> PackageSetting{e2f9863 com.google.android.gm/10135} BLOCKED
-12-08 18:30:39.126  5849  5849 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-08 18:30:39.128  5849  5849 I AndroidRuntime: Using default boot image
-12-08 18:30:39.128  5849  5849 I AndroidRuntime: Leaving lock profiling enabled
-12-08 18:30:39.180  5849  5849 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-08 18:30:39.183  5849  5849 D AndroidRuntime: Shutting down VM
-12-08 18:30:41.805  5917  5917 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-08 18:30:41.807  5917  5917 I AndroidRuntime: Using default boot image
-12-08 18:30:41.807  5917  5917 I AndroidRuntime: Leaving lock profiling enabled
-12-08 18:30:41.866  5917  5917 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-08 18:30:41.871  5917  5917 D AndroidRuntime: Shutting down VM
-12-08 18:30:45.329  5941  5941 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-08 18:30:45.330  5941  5941 I AndroidRuntime: Using default boot image
-12-08 18:30:45.330  5941  5941 I AndroidRuntime: Leaving lock profiling enabled
-12-08 18:30:45.378  5941  5941 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-08 18:30:45.381  5941  5941 D AndroidRuntime: Shutting down VM
+12-08 18:34:21.086   497  1002 I ActivityManager: Force stopping com.kidtv.safe appid=10167 user=0: from pid 3845
+12-08 18:34:21.086   497  1002 I ActivityManager: Killing 3003:com.kidtv.safe/u0a167 (adj 0): stop com.kidtv.safe due to from pid 3845
+12-08 18:34:21.092   497  1002 W ActivityTaskManager: Force removing ActivityRecord{66bb489 u0 com.kidtv.safe/.MainActivity t9 f}}: app died, no saved state
+12-08 18:34:21.111   497  1002 I ActivityManager: Killing 3064:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i0 (adj 0): isolated not needed
+12-08 18:34:22.383   497  2420 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.kidtv.safe/.MainActivity} from uid 2000
+12-08 18:34:22.414   497   539 I ActivityManager: Start proc 4004:com.kidtv.safe/u0a167 for pre-top-activity {com.kidtv.safe/com.kidtv.safe.MainActivity}
+12-08 18:34:22.462  4004  4004 I com.kidtv.safe: Late-enabling -Xcheck:jni
+12-08 18:34:22.475  4004  4004 I com.kidtv.safe: Unquickening 12 vdex files!
+12-08 18:34:22.479  4004  4004 W com.kidtv.safe: Unexpected CPU variant for X86 using defaults: x86_64
+12-08 18:34:22.618  4004  4004 I com.kidtv.safe: The ClassLoaderContext is a special shared library.
+12-08 18:34:22.631  4004  4004 I com.kidtv.safe: The ClassLoaderContext is a special shared library.
+12-08 18:34:22.703   497   539 I ActivityManager: Start proc 4041:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.kidtv.safe/org.chromium.content.app.SandboxedProcessService0:0}
+12-08 18:34:22.724  4004  4004 I TetheringManager: registerTetheringEventCallback:com.kidtv.safe
+12-08 18:34:22.738  4004  4062 W chromium: [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+12-08 18:34:22.795  4004  4063 W com.kidtv.safe: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (greylist, reflection, allowed)
+12-08 18:34:23.218   497   537 D ArtManagerInternalImpl: /data/misc/iorapd/com.kidtv.safe/1/com.kidtv.safe.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-08 18:34:23.229   497   537 I ActivityTaskManager: Displayed com.kidtv.safe/.MainActivity: +835ms
+12-08 18:34:23.238   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{24a4aae com.google.android.googlequicksearchbox/10123} BLOCKED
+12-08 18:34:23.238   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{35d63dc com.google.android.apps.messaging/10146} BLOCKED
+12-08 18:34:23.238   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{c72f3df com.android.camera2/10133} BLOCKED
+12-08 18:34:23.238   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{b9f82c com.google.android.apps.docs/10138} BLOCKED
+12-08 18:34:23.238   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{6d442f5 com.google.android.partnersetup/10117} BLOCKED
+12-08 18:34:23.238   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{37a4521 com.google.android.calendar/10144} BLOCKED
+12-08 18:34:26.920   497  2093 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{b58bce5 com.google.android.gm/10134} BLOCKED
+12-08 18:34:27.302   497   539 I ActivityManager: Start proc 4528:com.android.chrome/u0a131 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-08 18:34:29.329   436  4001 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.kidtv.safe/1/com.kidtv.safe.MainActivity/raw_traces/1796754869131549976.perfetto_trace.pb
+12-08 18:34:34.323   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{212d729 com.google.android.youtube/10147} BLOCKED
+12-08 18:34:34.323   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{24a4aae com.google.android.googlequicksearchbox/10123} BLOCKED
+12-08 18:34:34.323   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{b58bce5 com.google.android.gm/10134} BLOCKED
+12-08 18:34:34.323   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{fcd526b com.google.android.setupwizard/10116} BLOCKED
+12-08 18:34:34.323   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{34ae1c8 com.google.android.apps.wellbeing/10113} BLOCKED
+12-08 18:34:34.323   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{8288f73 com.google.android.apps.maps/10136} BLOCKED
+12-08 18:34:34.323   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{2cbcd0d com.google.android.videos/10140} BLOCKED
+12-08 18:34:34.323   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{e4e74c2 com.google.android.apps.photos/10137} BLOCKED
+12-08 18:34:34.323   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{d6f62e8 com.google.android.projection.gearhead/10114} BLOCKED
+12-08 18:34:52.677  5775  5775 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-08 18:34:52.683  5775  5775 I AndroidRuntime: Using default boot image
+12-08 18:34:52.683  5775  5775 I AndroidRuntime: Leaving lock profiling enabled
+12-08 18:34:52.828  5775  5775 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 18:34:52.853  5775  5775 D AndroidRuntime: Shutting down VM
+12-08 18:34:52.874  4004  4004 I chromium: [INFO:CONSOLE(206)] "KIDTV play 0", source: https://com.kidtv.safe/ (206)
+12-08 18:34:52.878  4004  4004 I chromium: [INFO:CONSOLE(148)] "Unrecognized feature: 'clipboard-write'.", source: https://www.youtube.com/s/player/65ba00d2/www-widgetapi.vflset/www-widgetapi.js (148)
+12-08 18:34:52.878  4004  4004 I chromium: [INFO:CONSOLE(148)] "Unrecognized feature: 'picture-in-picture'.", source: https://www.youtube.com/s/player/65ba00d2/www-widgetapi.vflset/www-widgetapi.js (148)
+12-08 18:34:52.878  4004  4004 I chromium: [INFO:CONSOLE(148)] "Unrecognized feature: 'web-share'.", source: https://www.youtube.com/s/player/65ba00d2/www-widgetapi.vflset/www-widgetapi.js (148)
+12-08 18:34:53.761  4004  4004 I chromium: [INFO:CONSOLE(235)] "KIDTV error 150 video NdiYz20K27Q", source: https://com.kidtv.safe/ (235)
+12-08 18:34:53.762  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state -1", source: https://com.kidtv.safe/ (226)
+12-08 18:34:53.948  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state 3", source: https://com.kidtv.safe/ (226)
+12-08 18:34:54.183  4004  4004 I chromium: [INFO:CONSOLE(235)] "KIDTV error 150 video eO3vvdInW5c", source: https://com.kidtv.safe/ (235)
+12-08 18:34:54.183  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state -1", source: https://com.kidtv.safe/ (226)
+12-08 18:34:54.243  4004  4004 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&origin=https%3A%2F%2Fcom.kidtv.safe&enablejsapi=1&widgetid=1&forigin=https%3A%2F%2Fcom.kidtv.safe%2F&aoriginsup=1&vf=6 (0)
+12-08 18:34:54.386  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state 3", source: https://com.kidtv.safe/ (226)
+12-08 18:34:54.624  4004  4004 I chromium: [INFO:CONSOLE(235)] "KIDTV error 150 video bHss99dPEzQ", source: https://com.kidtv.safe/ (235)
+12-08 18:34:54.624  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state -1", source: https://com.kidtv.safe/ (226)
+12-08 18:34:54.624  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state 3", source: https://com.kidtv.safe/ (226)
+12-08 18:34:54.634  4004  4004 E chromium: [ERROR:web_contents_delegate.cc(218)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+12-08 18:34:54.634  4004  4004 E chromium: [ERROR:web_contents_delegate.cc(218)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+12-08 18:34:54.762  4004  4004 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&origin=https%3A%2F%2Fcom.kidtv.safe&enablejsapi=1&widgetid=1&forigin=https%3A%2F%2Fcom.kidtv.safe%2F&aoriginsup=1&vf=6 (0)
+12-08 18:34:54.783  4004  4004 I chromium: [INFO:CONSOLE(235)] "KIDTV error 150 video 0ClJ-SW2YTA", source: https://com.kidtv.safe/ (235)
+12-08 18:34:54.784  4004  4004 I chromium: [INFO:CONSOLE(213)] "KIDTV close", source: https://com.kidtv.safe/ (213)
+12-08 18:34:54.785  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state -1", source: https://com.kidtv.safe/ (226)
+12-08 18:34:54.850  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state 5", source: https://com.kidtv.safe/ (226)
+12-08 18:35:02.785   497  5804 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~dBdLLrEcNZvaQuMm7IwCaw==/com.kidtv.safe-Uph3cbmwjRUCtVjOZStb-A==/base.apk pkg=com.kidtv.safe isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~dBdLLrEcNZvaQuMm7IwCaw==/com.kidtv.safe-Uph3cbmwjRUCtVjOZStb-A==/oat classLoaderContext=PCL[]{}
+12-08 18:35:02.786   435   569 V installd: DexInv: --- BEGIN '/data/app/~~dBdLLrEcNZvaQuMm7IwCaw==/com.kidtv.safe-Uph3cbmwjRUCtVjOZStb-A==/base.apk' ---
+12-08 18:35:02.794  5810  5810 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~dBdLLrEcNZvaQuMm7IwCaw==/com.kidtv.safe-Uph3cbmwjRUCtVjOZStb-A== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-08 18:35:02.827   435   569 V installd: DexInv: --- END '/data/app/~~dBdLLrEcNZvaQuMm7IwCaw==/com.kidtv.safe-Uph3cbmwjRUCtVjOZStb-A==/base.apk' (success) ---
+12-08 18:35:02.898   497  5804 I BackgroundDexOptService: Pinning optimized code {android, com.kidtv.safe}
+12-08 18:35:02.900   497  5804 D IorapForwardingService: onPackagesUpdated: com.kidtv.safe
+12-08 18:35:07.095   497   554 I AppsFilter: interaction: PackageSetting{40a2cb0 com.kidtv.safe/10167} -> PackageSetting{b58bce5 com.google.android.gm/10134} BLOCKED
+12-08 18:35:11.582  5903  5903 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-08 18:35:11.584  5903  5903 I AndroidRuntime: Using default boot image
+12-08 18:35:11.584  5903  5903 I AndroidRuntime: Leaving lock profiling enabled
+12-08 18:35:11.636  5903  5903 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 18:35:11.640  5903  5903 D AndroidRuntime: Shutting down VM
+12-08 18:35:11.642  4004  4004 I chromium: [INFO:CONSOLE(206)] "KIDTV play 1", source: https://com.kidtv.safe/ (206)
+12-08 18:35:11.829  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state -1", source: https://com.kidtv.safe/ (226)
+12-08 18:35:11.829  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state 3", source: https://com.kidtv.safe/ (226)
+12-08 18:35:11.849  4004  4004 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&origin=https%3A%2F%2Fcom.kidtv.safe&enablejsapi=1&widgetid=1&forigin=https%3A%2F%2Fcom.kidtv.safe%2F&aoriginsup=1&vf=6 (0)
+12-08 18:35:11.849  4004  4004 I chromium: [INFO:CONSOLE(235)] "KIDTV error 150 video eO3vvdInW5c", source: https://com.kidtv.safe/ (235)
+12-08 18:35:11.849  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state -1", source: https://com.kidtv.safe/ (226)
+12-08 18:35:11.892  4004  4004 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&origin=https%3A%2F%2Fcom.kidtv.safe&enablejsapi=1&widgetid=1&forigin=https%3A%2F%2Fcom.kidtv.safe%2F&aoriginsup=1&vf=6 (0)
+12-08 18:35:11.912  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state 3", source: https://com.kidtv.safe/ (226)
+12-08 18:35:12.035  4004  4004 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&origin=https%3A%2F%2Fcom.kidtv.safe&enablejsapi=1&widgetid=1&forigin=https%3A%2F%2Fcom.kidtv.safe%2F&aoriginsup=1&vf=6 (0)
+12-08 18:35:12.035  4004  4004 I chromium: [INFO:CONSOLE(235)] "KIDTV error 150 video bHss99dPEzQ", source: https://com.kidtv.safe/ (235)
+12-08 18:35:12.035  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state -1", source: https://com.kidtv.safe/ (226)
+12-08 18:35:12.082  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state 3", source: https://com.kidtv.safe/ (226)
+12-08 18:35:12.201  4004  4004 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&origin=https%3A%2F%2Fcom.kidtv.safe&enablejsapi=1&widgetid=1&forigin=https%3A%2F%2Fcom.kidtv.safe%2F&aoriginsup=1&vf=6 (0)
+12-08 18:35:12.204  4004  4004 I chromium: [INFO:CONSOLE(235)] "KIDTV error 150 video 0ClJ-SW2YTA", source: https://com.kidtv.safe/ (235)
+12-08 18:35:12.204  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state -1", source: https://com.kidtv.safe/ (226)
+12-08 18:35:12.232  4004  4004 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&origin=https%3A%2F%2Fcom.kidtv.safe&enablejsapi=1&widgetid=1&forigin=https%3A%2F%2Fcom.kidtv.safe%2F&aoriginsup=1&vf=6 (0)
+12-08 18:35:12.252  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state 3", source: https://com.kidtv.safe/ (226)
+12-08 18:35:12.352  4004  4004 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&origin=https%3A%2F%2Fcom.kidtv.safe&enablejsapi=1&widgetid=1&forigin=https%3A%2F%2Fcom.kidtv.safe%2F&aoriginsup=1&vf=6 (0)
+12-08 18:35:12.353  4004  4004 I chromium: [INFO:CONSOLE(235)] "KIDTV error 150 video cQMp_6XyCmg", source: https://com.kidtv.safe/ (235)
+12-08 18:35:12.353  4004  4004 I chromium: [INFO:CONSOLE(213)] "KIDTV close", source: https://com.kidtv.safe/ (213)
+12-08 18:35:12.353  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state -1", source: https://com.kidtv.safe/ (226)
+12-08 18:35:12.381  4004  4004 I chromium: [INFO:CONSOLE(226)] "KIDTV state 5", source: https://com.kidtv.safe/ (226)
+12-08 18:35:13.221  5922  5922 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-08 18:35:13.223  5922  5922 I AndroidRuntime: Using default boot image
+12-08 18:35:13.223  5922  5922 I AndroidRuntime: Leaving lock profiling enabled
+12-08 18:35:13.280  5922  5922 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 18:35:13.286  5922  5922 D AndroidRuntime: Shutting down VM
+12-08 18:35:16.744  5935  5935 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-08 18:35:16.746  5935  5935 I AndroidRuntime: Using default boot image
+12-08 18:35:16.746  5935  5935 I AndroidRuntime: Leaving lock profiling enabled
+12-08 18:35:16.798  5935  5935 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 18:35:16.803  5935  5935 D AndroidRuntime: Shutting down VM

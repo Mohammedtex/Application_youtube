@@ -32,7 +32,7 @@ tapText "Modifier les chaînes ici"; sleep 2
 adb shell input text "@SuperSimpleSongs"; sleep 1
 adb shell input keyevent KEYCODE_BACK; sleep 1
 adb exec-out screencap -p > out/0c-saisie.png
-tapText "Enregistrer"; sleep 12
+tapText "ENREGISTRER" || true; tapText "Enregistrer"; sleep 12
 adb exec-out screencap -p > out/0d-resultat.png
 tapText "Reprendre la lecture"; sleep 25
 adb exec-out screencap -p > out/0e-grille.png

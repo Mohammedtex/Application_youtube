@@ -105,8 +105,15 @@ public class MainActivity extends Activity {
         banner.setPadding(dp(32), dp(20), dp(32), dp(20));
         banner.setVisibility(View.GONE);
         FrameLayout.LayoutParams bl = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                touch() ? Gravity.TOP : Gravity.BOTTOM);
         root.addView(banner, bl);
+        banner.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (mode == PLAY) showKeypad("Code secret parent");
+            }
+        });
 
         setupView = new TextView(this);
         setupView.setTextColor(Color.WHITE);
@@ -243,7 +250,12 @@ public class MainActivity extends Activity {
         if (src.isEmpty()) {
             web.loadDataWithBaseURL(null, "<html><body style='background:#000'></body></html>",
                     "text/html", "utf-8", null);
-            showBanner("Aucune chaîne configurée.\nTapez votre code secret pour en ajouter.");
+            if (touch()) {
+                showBanner("Aucune chaîne configurée.\nTapez votre code secret ci-dessous pour en ajouter.");
+                showKeypad("Code secret parent");
+            } else {
+                showBanner("Aucune chaîne configurée.\nTapez votre code secret pour en ajouter.");
+            }
             return;
         }
         web.loadDataWithBaseURL(null, "<html><body style='background:#0f0f0f'></body></html>",

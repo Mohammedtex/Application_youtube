@@ -203,12 +203,14 @@ function loadVideo(id) {
   else if (!ytReady) toast('Chargement du lecteur…');
 }
 function playIndex(i) {
+  console.log('KIDTV play ' + i);
   qi = i; playing = true; errs = 0;
   $('main').style.display = 'none'; $('pl').style.display = 'block';
   loadVideo(list[qi].i);
   hud(list[qi].t);
 }
 function closePlayer() {
+  console.log('KIDTV close');
   playing = false;
   try { player.stopVideo(); } catch (x) {}
   $('ctl').style.display = 'none';
@@ -221,6 +223,7 @@ function nextVideo() {
   else closePlayer();
 }
 function onState(e) {
+  console.log('KIDTV state ' + e.data);
   if (e.data === 1) {
     errs = 0;
     try { Bridge.status(0, 0); } catch (x) {}
@@ -229,6 +232,7 @@ function onState(e) {
   }
 }
 function onError(e) {
+  console.log('KIDTV error ' + e.data + ' video ' + (list[qi] && list[qi].i));
   errs++;
   if (errs >= 4) { toast('Lecture impossible (erreur YouTube ' + e.data + ').'); closePlayer(); return; }
   toast('Vidéo non disponible (erreur ' + e.data + '), suivante…');

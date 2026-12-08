@@ -17,16 +17,18 @@ adb logcat -c
 adb shell am start -n com.kidtv.safe/.MainActivity
 sleep 30
 adb exec-out screencap -p > out/2-grille.png
-adb shell input tap $((W*14/100)) $((H*35/100))
-sleep 25
-adb exec-out screencap -p > out/3-lecture.png
-adb shell input tap $((W/2)) $((H/2))
-sleep 2
+adb shell input tap 110 130
+sleep 6
+adb exec-out screencap -p > out/3a-lecture.png
+sleep 12
+adb exec-out screencap -p > out/3b-lecture.png
+adb shell input tap 320 160
+sleep 1
 adb exec-out screencap -p > out/4-controles.png
 adb shell input keyevent KEYCODE_BACK
 sleep 3
-adb shell input tap $((W-30)) 40
-sleep 3
+adb shell input tap 608 30
+sleep 2
 adb exec-out screencap -p > out/5-cadenas.png
 adb shell dumpsys package com.google.android.webview | grep -m1 versionName > out/webview.txt
 adb logcat -d | grep -iE "chromium|console|kidtv|AndroidRuntime" | tail -150 > out/logcat.txt

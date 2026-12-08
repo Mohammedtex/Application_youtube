@@ -16,6 +16,26 @@ adb exec-out screencap -p > out/0a-vide.png
 for xy in "242 165" "242 165" "242 248" "242 248" "190 207" "294 207"; do adb shell input tap $xy; sleep 0.6; done
 sleep 2
 adb exec-out screencap -p > out/0b-menu.png
+tapText() {
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null
+  adb shell cat /sdcard/ui.xml > /tmp/ui.xml
+  B=$(python3 -c "
+import re,sys
+x=open('/tmp/ui.xml',encoding='utf-8').read()
+m=re.search(r'text=\"'+re.escape(sys.argv[1])+r'\"[^>]*?bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]',x)
+print((int(m.group(1))+int(m.group(3)))//2,(int(m.group(2))+int(m.group(4)))//2) if m else print('')
+" "$1")
+  echo "tap '$1' -> $B"
+  [ -n "$B" ] && adb shell input tap $B
+}
+tapText "Modifier les chaînes ici"; sleep 2
+adb shell input text "@SuperSimpleSongs"; sleep 1
+adb shell input keyevent KEYCODE_BACK; sleep 1
+adb exec-out screencap -p > out/0c-saisie.png
+tapText "Enregistrer"; sleep 12
+adb exec-out screencap -p > out/0d-resultat.png
+tapText "Reprendre la lecture"; sleep 25
+adb exec-out screencap -p > out/0e-grille.png
 adb shell am force-stop com.kidtv.safe
 SRC=$(printf 'Super Simple Songs\tC\tUCLsooMJoIpl_7ux2jvdPB-Q\nChaine 2\tC\tUCbCmjCuTUZos6Inko4u57UQ\n')
 XML="<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map><string name=\"secret\">a7028af05c112e28131c9c560c8874b1693d67c78c03fd85225c2d28d833526e</string><string name=\"sources\">$SRC</string></map>"

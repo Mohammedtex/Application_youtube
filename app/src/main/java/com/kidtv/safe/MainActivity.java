@@ -411,7 +411,7 @@ public class MainActivity extends Activity {
 
     private void startSetup() {
         stopServer();
-        menu.setVisibility(View.GONE);
+        if (menuBox != null) menuBox.setVisibility(View.GONE);
         mode = SETUP;
         setupStage = 0;
         firstSeq = null;
@@ -482,7 +482,8 @@ public class MainActivity extends Activity {
         menu.setOrientation(LinearLayout.VERTICAL);
         menu.setGravity(Gravity.CENTER);
         menu.setBackgroundColor(0xF2102027);
-        menu.setPadding(dp(96), dp(32), dp(96), dp(32));
+        if (touch()) menu.setPadding(dp(24), dp(12), dp(24), dp(12));
+        else menu.setPadding(dp(96), dp(32), dp(96), dp(32));
         menu.setVisibility(View.GONE);
 
         TextView title = new TextView(this);
@@ -505,7 +506,6 @@ public class MainActivity extends Activity {
                 closeMenu();
             }
         });
-        menu.addView(closeBtn);
 
         menu.addView(makeButton("Modifier les chaînes ici", new View.OnClickListener() {
             @Override
@@ -513,6 +513,8 @@ public class MainActivity extends Activity {
                 editChannels();
             }
         }));
+
+        menu.addView(closeBtn);
 
         menu.addView(makeButton("Réglages Android TV (Wi-Fi, etc.)", new View.OnClickListener() {
             @Override
@@ -548,9 +550,19 @@ public class MainActivity extends Activity {
             }
         }));
 
-        root.addView(menu, new FrameLayout.LayoutParams(
+        menuBox = new android.widget.ScrollView(this);
+        menuBox.setFillViewport(true);
+        menuBox.setBackgroundColor(0xFF102027);
+        menuBox.setVisibility(View.GONE);
+        menu.setBackgroundColor(Color.TRANSPARENT);
+        menu.setVisibility(View.VISIBLE);
+        menuBox.addView(menu, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        root.addView(menuBox, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
+
+    private android.widget.ScrollView menuBox;
 
     private void openMenu() {
         mode = MENU;
@@ -567,7 +579,10 @@ public class MainActivity extends Activity {
                 }
             });
             int port = server.start();
-            info = "Pour modifier les chaînes, depuis votre téléphone (même Wi-Fi) ouvrez :\n"
+            info = touch()
+                    ? "Touchez « Modifier les chaînes ici ».\n(Depuis un autre appareil du même Wi-Fi : http://"
+                    + localIp() + ":" + port + " , code " + code + ")"
+                    : "Pour modifier les chaînes, depuis votre téléphone (même Wi-Fi) ouvrez :\n"
                     + "http://" + localIp() + ":" + port + "\n\nCode : " + code;
         } catch (Exception e) {
             server = null;
@@ -575,14 +590,16 @@ public class MainActivity extends Activity {
         }
         menuInfo.setText(info);
         updateHomeBtn();
-        menu.setVisibility(View.VISIBLE);
-        menu.bringToFront();
+        hideBanner();
+        menuBox.setVisibility(View.VISIBLE);
+        menuBox.bringToFront();
+        menuBox.scrollTo(0, 0);
         closeBtn.requestFocus();
     }
 
     private void closeMenu() {
         stopServer();
-        menu.setVisibility(View.GONE);
+        menuBox.setVisibility(View.GONE);
         if (dirty) {
             dirty = false;
             startPlayer();

@@ -1,0 +1,22 @@
+name: Diag
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Linux; Android 11; TV) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+          {
+          for id in UCLsooMJoIpl_7ux2jvdPB-Q UCbCmjCuTUZos6Inko4u57UQ; do
+            echo "== feed $id"; curl -s -A "$UA" -o f.xml -w "%{http_code} %{size_download}\n" "https://www.youtube.com/feeds/videos.xml?channel_id=$id"; grep -c "<entry>" f.xml; head -c 300 f.xml; echo
+          done
+          echo "== playlist feed"; curl -s -A "$UA" -o p.xml -w "%{http_code}\n" "https://www.youtube.com/feeds/videos.xml?playlist_id=UULsooMJoIpl_7ux2jvdPB-Q"; grep -c "<entry>" p.xml
+          echo "== handle"; curl -sL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" -H "Cookie: CONSENT=YES+1; SOCS=CAI" -o h.html -w "%{http_code} %{url_effective}\n" "https://www.youtube.com/@SuperSimpleSongs"; grep -o 'rel="canonical" href="[^"]*"' h.html | head -2; grep -o '"externalId":"[^"]*"' h.html | head -1
+          echo "== thumb"; curl -s -o /dev/null -w "%{http_code}\n" https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg
+          } > diag.txt 2>&1
+          cat diag.txt
+          gh api -X PUT repos/${{ github.repository }}/contents/diag/diag.txt -f message="diag" -f branch=diag-out -f content="$(base64 -w0 diag.txt)" -f sha="$(gh api repos/${{ github.repository }}/contents/diag/diag.txt?ref=diag-out -q .sha 2>/dev/null)" || true
+        env:
+          GH_TOKEN: ${{ github.token }}

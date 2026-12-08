@@ -19,5 +19,10 @@
 200 https://www.youtube.com/@SuperSimpleSongs
 rel="canonical" href="https://www.youtube.com/channel/UCLsooMJoIpl_7ux2jvdPB-Q"
 "externalId":"UCLsooMJoIpl_7ux2jvdPB-Q"
+== chrome embed test
+M7lc1UVf-VE ERR 150
+NdiYz20K27Q ERR 150
+eO3vvdInW5c ERR 150
+dQw4w9WgXcQ OK
 == thumb
 200

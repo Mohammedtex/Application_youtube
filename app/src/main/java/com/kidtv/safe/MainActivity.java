@@ -495,6 +495,13 @@ public class MainActivity extends Activity {
         });
         menu.addView(closeBtn);
 
+        menu.addView(makeButton("Modifier les chaînes ici", new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                editChannels();
+            }
+        }));
+
         menu.addView(makeButton("Réglages Android TV (Wi-Fi, etc.)", new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -604,6 +611,53 @@ public class MainActivity extends Activity {
                 : "Mode lanceur : désactivé (activer)");
     }
 
+
+
+    // ------------------------------------------------------------------ édition des chaînes sur l'appareil
+
+    private void editChannels() {
+        final ConfigServer cs = new ConfigServer(this, prefs, "", new Runnable() {
+            @Override
+            public void run() {
+                dirty = true;
+            }
+        });
+        final android.widget.EditText ed = new android.widget.EditText(this);
+        ed.setText(cs.currentText());
+        ed.setHint("Nom | @identifiant\n(une chaîne par ligne)");
+        ed.setMinLines(5);
+        ed.setGravity(Gravity.TOP | Gravity.START);
+        ed.setInputType(android.text.InputType.TYPE_CLASS_TEXT
+                | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("Chaînes autorisées")
+                .setMessage("Une ligne par chaîne : Nom | @identifiant (ou lien YouTube, UC…, playlist PL…)")
+                .setView(ed)
+                .setNegativeButton("Annuler", null)
+                .setPositiveButton("Enregistrer", new android.content.DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(android.content.DialogInterface d, int w) {
+                        final String text = ed.getText().toString();
+                        menuInfo.setText("Vérification des chaînes…");
+                        new Thread(new Runnable() {
+                            @Override
+                            public void run() {
+                                final String[] r = cs.saveReport(text);
+                                ui.post(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        if (isFinishing()) return;
+                                        menuInfo.setText(r[0]);
+                                        closeBtn.requestFocus();
+                                    }
+                                });
+                            }
+                        }, "save-channels").start();
+                    }
+                })
+                .show();
+    }
 
     // ------------------------------------------------------------------ clavier tactile (téléphone)
 

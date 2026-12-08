@@ -29,6 +29,10 @@ Autorisez « sources inconnues » pour l'application qui ouvre le fichier.
    `Nom | @identifiant` (lien YouTube, `UC…` ou playlist `PL…` acceptés).
 4. Fermez le mode parent : la lecture démarre.
 
+## Sur téléphone
+Même APK. Navigation au doigt : onglets en haut, toucher une vidéo pour la lire, toucher l'écran pour afficher les commandes (⬅ ⏪ ⏯ ⏩ ⏭).
+Le cadenas 🔒 en haut à droite ouvre un clavier pour taper le code secret ; dans le mode parent, « Modifier les chaînes ici » permet de saisir les chaînes sans autre appareil.
+
 ## Mode lanceur (recommandé)
 Dans le mode parent, activez « Mode lanceur », puis appuyez sur Accueil et choisissez cette application
 avec « Toujours ». La touche Accueil ramène alors dans l'application.

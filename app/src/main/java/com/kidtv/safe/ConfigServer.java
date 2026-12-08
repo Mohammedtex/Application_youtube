@@ -141,7 +141,7 @@ final class ConfigServer {
         }
     }
 
-    private String currentText() {
+    String currentText() {
         StringBuilder b = new StringBuilder();
         for (Prefs.Source s : prefs.sources()) {
             b.append(s.name).append(" | ").append(s.id).append('\n');
@@ -150,6 +150,12 @@ final class ConfigServer {
     }
 
     private String save(String text) {
+        String[] r = saveReport(text);
+        return "{\"ok\":true,\"report\":\"" + esc(r[0]) + "\",\"text\":\"" + esc(r[1]) + "\"}";
+    }
+
+    /** Enregistre la liste ; renvoie {compte rendu, texte normalisé}. */
+    String[] saveReport(String text) {
         if (text == null) text = "";
         List<Prefs.Source> ok = new ArrayList<>();
         StringBuilder report = new StringBuilder();
@@ -184,8 +190,8 @@ final class ConfigServer {
         }
         prefs.saveSources(ok);
         onSaved.run();
-        report.append("\nEnregistré : ").append(ok.size()).append(" chaîne(s). Fermez le menu parent sur la télé pour appliquer.");
-        return "{\"ok\":true,\"report\":\"" + esc(report.toString()) + "\",\"text\":\"" + esc(normalized.toString()) + "\"}";
+        report.append("\nEnregistré : ").append(ok.size()).append(" chaîne(s). Fermez le menu parent pour appliquer.");
+        return new String[]{report.toString(), normalized.toString()};
     }
 
     private String readAsset(String name) throws IOException {

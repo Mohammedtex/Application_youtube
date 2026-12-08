@@ -182,12 +182,17 @@ $('cNext').onclick = function () { nextVideo(); showCtl(); };
 function onYouTubeIframeAPIReady() { ytReady = true; if (pending && playing) makePlayer(); }
 function makePlayer() {
   var id = pending; pending = null;
-  player = new YT.Player('yt', {
-    width: '100%', height: '100%', videoId: id,
-    playerVars: {
-      autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, modestbranding: 1,
-      iv_load_policy: 3, playsinline: 1, origin: ORIGIN, enablejsapi: 1
-    },
+  var f = document.createElement('iframe');
+  f.id = 'ytf';
+  f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+  f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+  f.setAttribute('frameborder', '0');
+  f.style.width = '100%'; f.style.height = '100%'; f.style.border = '0';
+  f.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&controls=0&disablekb=1&fs=0&rel=0' +
+    '&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(ORIGIN) +
+    '&widget_referrer=' + encodeURIComponent(ORIGIN + '/');
+  $('yt').appendChild(f);
+  player = new YT.Player('ytf', {
     events: {
       onReady: function (e) {
         if (pending) { e.target.loadVideoById(pending); pending = null; } else e.target.playVideo();

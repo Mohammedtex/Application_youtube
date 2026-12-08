@@ -229,7 +229,7 @@ public class MainActivity extends Activity {
     }
 
     private String origin() {
-        return "https://www.youtube.com";
+        return "https://mohammedtex.github.io";
     }
 
     private int loadGen = 0;

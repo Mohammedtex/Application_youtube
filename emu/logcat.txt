@@ -1,88 +1,80 @@
-12-08 19:01:30.392   493   552 I AppsFilter: interaction: PackageSetting{8b2a542 com.kidtv.safe/10167} -> PackageSetting{44f9290 com.google.android.googlequicksearchbox/10123} BLOCKED
-12-08 19:01:31.667   493  1226 I ActivityManager: Force stopping com.kidtv.safe appid=10167 user=0: from pid 6260
-12-08 19:01:31.667   493  1226 I ActivityManager: Killing 4095:com.kidtv.safe/u0a167 (adj 0): stop com.kidtv.safe due to from pid 6260
-12-08 19:01:31.673   493  1226 W ActivityTaskManager: Force removing ActivityRecord{47c0abb u0 com.kidtv.safe/.MainActivity t10 f}}: app died, no saved state
-12-08 19:01:31.673   493   586 W InputDispatcher: channel '5d5de35 com.kidtv.safe/com.kidtv.safe.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
-12-08 19:01:31.673   493   586 E InputDispatcher: channel '5d5de35 com.kidtv.safe/com.kidtv.safe.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
-12-08 19:01:31.674   493   586 W InputDispatcher: channel 'c38a36b com.kidtv.safe/com.kidtv.safe.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
-12-08 19:01:31.674   493   586 E InputDispatcher: channel 'c38a36b com.kidtv.safe/com.kidtv.safe.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
-12-08 19:01:31.684   493  1763 I WindowManager: WIN DEATH: Window{5d5de35 u0 com.kidtv.safe/com.kidtv.safe.MainActivity}
-12-08 19:01:31.685   493  1763 W InputDispatcher: Attempted to unregister already unregistered input channel '5d5de35 com.kidtv.safe/com.kidtv.safe.MainActivity (server)'
-12-08 19:01:31.685   493  1763 W InputDispatcher: Attempted to unregister already unregistered input channel 'c38a36b com.kidtv.safe/com.kidtv.safe.MainActivity (server)'
-12-08 19:01:31.688   493  1226 I ActivityManager: Killing 4150:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i1 (adj 0): isolated not needed
-12-08 19:01:32.164   493  2168 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.kidtv.safe/.MainActivity} from uid 2000
-12-08 19:01:32.173   493   536 I ActivityManager: Start proc 6284:com.kidtv.safe/u0a167 for pre-top-activity {com.kidtv.safe/com.kidtv.safe.MainActivity}
-12-08 19:01:32.192  6284  6284 I com.kidtv.safe: Late-enabling -Xcheck:jni
-12-08 19:01:32.207  6284  6284 I com.kidtv.safe: Unquickening 12 vdex files!
-12-08 19:01:32.207  6284  6284 W com.kidtv.safe: Unexpected CPU variant for X86 using defaults: x86_64
-12-08 19:01:32.273  6284  6284 I com.kidtv.safe: The ClassLoaderContext is a special shared library.
-12-08 19:01:32.282  6284  6284 I com.kidtv.safe: The ClassLoaderContext is a special shared library.
-12-08 19:01:32.345   493   536 I ActivityManager: Start proc 6319:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.kidtv.safe/org.chromium.content.app.SandboxedProcessService0:0}
-12-08 19:01:32.354  6284  6284 I TetheringManager: registerTetheringEventCallback:com.kidtv.safe
-12-08 19:01:32.356  6284  6336 W chromium: [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
-12-08 19:01:32.396  6284  6335 W com.kidtv.safe: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (greylist, reflection, allowed)
-12-08 19:01:32.678   493   534 D ArtManagerInternalImpl: /data/misc/iorapd/com.kidtv.safe/1/com.kidtv.safe.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
-12-08 19:01:32.738   493   534 I ActivityTaskManager: Displayed com.kidtv.safe/.MainActivity: +471ms
-12-08 19:01:37.210   422  6282 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.kidtv.safe/1/com.kidtv.safe.MainActivity/raw_traces/1796756497210295969.perfetto_trace.pb
-12-08 19:02:02.306  6395  6395 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-08 19:02:02.307  6395  6395 I AndroidRuntime: Using default boot image
-12-08 19:02:02.307  6395  6395 I AndroidRuntime: Leaving lock profiling enabled
-12-08 19:02:02.350  6395  6395 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-08 19:02:02.354  6395  6395 D AndroidRuntime: Shutting down VM
-12-08 19:02:02.355  6284  6284 I chromium: [INFO:CONSOLE(211)] "KIDTV play 0", source: https://mohammedtex.github.io/ (211)
-12-08 19:02:02.356  6284  6284 I chromium: [INFO:CONSOLE(188)] "Unrecognized feature: 'picture-in-picture'.", source: https://mohammedtex.github.io/ (188)
-12-08 19:02:02.834  6284  6284 I chromium: [INFO:CONSOLE(642)] "The deviceorientation events are blocked by feature policy. See https://github.com/WICG/feature-policy/blob/master/features.md#sensor-features", source: https://www.youtube.com/s/player/65ba00d2/player_embed.vflset/en_US/base.js (642)
-12-08 19:02:03.030  6284  6284 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video NdiYz20K27Q", source: https://mohammedtex.github.io/ (240)
-12-08 19:02:03.030  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:03.150  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state 3", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:03.436  6284  6284 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video eO3vvdInW5c", source: https://mohammedtex.github.io/ (240)
-12-08 19:02:03.436  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:03.524  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state 3", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:03.575  6284  6284 E chromium: [ERROR:web_contents_delegate.cc(218)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
-12-08 19:02:03.576  6284  6284 E chromium: [ERROR:web_contents_delegate.cc(218)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
-12-08 19:02:03.673  6284  6284 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
-12-08 19:02:03.945  6284  6284 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video bHss99dPEzQ", source: https://mohammedtex.github.io/ (240)
-12-08 19:02:03.945  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:04.038  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state 3", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:04.108  6284  6284 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
-12-08 19:02:04.114  6284  6284 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video 0ClJ-SW2YTA", source: https://mohammedtex.github.io/ (240)
-12-08 19:02:04.114  6284  6284 I chromium: [INFO:CONSOLE(218)] "KIDTV close", source: https://mohammedtex.github.io/ (218)
-12-08 19:02:04.114  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:04.136  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state 5", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:20.977  6429  6429 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-08 19:02:20.978  6429  6429 I AndroidRuntime: Using default boot image
-12-08 19:02:20.978  6429  6429 I AndroidRuntime: Leaving lock profiling enabled
-12-08 19:02:21.012  6429  6429 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-08 19:02:21.016  6429  6429 D AndroidRuntime: Shutting down VM
-12-08 19:02:21.017  6284  6284 I chromium: [INFO:CONSOLE(211)] "KIDTV play 1", source: https://mohammedtex.github.io/ (211)
-12-08 19:02:21.193  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:21.193  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state 3", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:21.216  6284  6284 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
-12-08 19:02:21.216  6284  6284 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video eO3vvdInW5c", source: https://mohammedtex.github.io/ (240)
-12-08 19:02:21.216  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:21.246  6284  6284 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
-12-08 19:02:21.259  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state 3", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:21.380  6284  6284 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
-12-08 19:02:21.381  6284  6284 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video bHss99dPEzQ", source: https://mohammedtex.github.io/ (240)
-12-08 19:02:21.381  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:21.418  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state 3", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:21.533  6284  6284 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
-12-08 19:02:21.533  6284  6284 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video 0ClJ-SW2YTA", source: https://mohammedtex.github.io/ (240)
-12-08 19:02:21.535  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:21.541  6284  6284 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
-12-08 19:02:21.578  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state 3", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:21.661  6284  6284 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
-12-08 19:02:21.663  6284  6284 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video cQMp_6XyCmg", source: https://mohammedtex.github.io/ (240)
-12-08 19:02:21.663  6284  6284 I chromium: [INFO:CONSOLE(218)] "KIDTV close", source: https://mohammedtex.github.io/ (218)
-12-08 19:02:21.663  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:21.688  6284  6284 I chromium: [INFO:CONSOLE(231)] "KIDTV state 5", source: https://mohammedtex.github.io/ (231)
-12-08 19:02:22.555  6446  6446 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-08 19:02:22.556  6446  6446 I AndroidRuntime: Using default boot image
-12-08 19:02:22.556  6446  6446 I AndroidRuntime: Leaving lock profiling enabled
-12-08 19:02:22.600  6446  6446 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-08 19:02:22.604  6446  6446 D AndroidRuntime: Shutting down VM
-12-08 19:02:26.046  6459  6459 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-08 19:02:26.047  6459  6459 I AndroidRuntime: Using default boot image
-12-08 19:02:26.047  6459  6459 I AndroidRuntime: Leaving lock profiling enabled
-12-08 19:02:26.087  6459  6459 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-08 19:02:26.090  6459  6459 D AndroidRuntime: Shutting down VM
+12-08 19:06:28.537   495   553 I AppsFilter: interaction: PackageSetting{a7783fd com.kidtv.safe/10167} -> PackageSetting{a040cd8 com.google.android.googlequicksearchbox/10123} BLOCKED
+12-08 19:06:30.776   495  2240 I ActivityManager: Force stopping com.kidtv.safe appid=10167 user=0: from pid 6241
+12-08 19:06:30.777   495  2240 I ActivityManager: Killing 3789:com.kidtv.safe/u0a167 (adj 0): stop com.kidtv.safe due to from pid 6241
+12-08 19:06:30.779   495  2240 W ActivityTaskManager: Force removing ActivityRecord{dbffb48 u0 com.kidtv.safe/.MainActivity t10 f}}: app died, no saved state
+12-08 19:06:30.812   495  2240 I ActivityManager: Killing 3869:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i1 (adj 0): isolated not needed
+12-08 19:06:31.528   495  2217 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.kidtv.safe/.MainActivity} from uid 2000
+12-08 19:06:31.566   495   537 I ActivityManager: Start proc 6268:com.kidtv.safe/u0a167 for pre-top-activity {com.kidtv.safe/com.kidtv.safe.MainActivity}
+12-08 19:06:31.629  6268  6268 I com.kidtv.safe: Late-enabling -Xcheck:jni
+12-08 19:06:31.640  6268  6268 I com.kidtv.safe: Unquickening 12 vdex files!
+12-08 19:06:31.641  6268  6268 W com.kidtv.safe: Unexpected CPU variant for X86 using defaults: x86_64
+12-08 19:06:31.797  6268  6268 I com.kidtv.safe: The ClassLoaderContext is a special shared library.
+12-08 19:06:31.812  6268  6268 I com.kidtv.safe: The ClassLoaderContext is a special shared library.
+12-08 19:06:31.991   495   537 I ActivityManager: Start proc 6299:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.kidtv.safe/org.chromium.content.app.SandboxedProcessService0:0}
+12-08 19:06:32.083  6268  6268 I TetheringManager: registerTetheringEventCallback:com.kidtv.safe
+12-08 19:06:32.096  6268  6309 W chromium: [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+12-08 19:06:32.351  6268  6310 W com.kidtv.safe: Accessing hidden method Landroid/media/AudioManager;->getOutputLatency(I)I (greylist, reflection, allowed)
+12-08 19:06:32.837   495   535 D ArtManagerInternalImpl: /data/misc/iorapd/com.kidtv.safe/1/com.kidtv.safe.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-08 19:06:32.842   495   535 I ActivityTaskManager: Displayed com.kidtv.safe/.MainActivity: +1s257ms
+12-08 19:06:36.623   428  6264 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.kidtv.safe/1/com.kidtv.safe.MainActivity/raw_traces/1796756796621899129.perfetto_trace.pb
+12-08 19:07:01.760  6398  6398 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-08 19:07:01.762  6398  6398 I AndroidRuntime: Using default boot image
+12-08 19:07:01.762  6398  6398 I AndroidRuntime: Leaving lock profiling enabled
+12-08 19:07:01.829  6398  6398 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 19:07:01.835  6398  6398 D AndroidRuntime: Shutting down VM
+12-08 19:07:01.838  6268  6268 I chromium: [INFO:CONSOLE(211)] "KIDTV play 0", source: https://mohammedtex.github.io/ (211)
+12-08 19:07:01.839  6268  6268 I chromium: [INFO:CONSOLE(188)] "Unrecognized feature: 'picture-in-picture'.", source: https://mohammedtex.github.io/ (188)
+12-08 19:07:02.464  6268  6268 I chromium: [INFO:CONSOLE(642)] "The deviceorientation events are blocked by feature policy. See https://github.com/WICG/feature-policy/blob/master/features.md#sensor-features", source: https://www.youtube.com/s/player/65ba00d2/player_embed.vflset/en_US/base.js (642)
+12-08 19:07:02.787  6268  6268 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video NdiYz20K27Q", source: https://mohammedtex.github.io/ (240)
+12-08 19:07:02.813  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:02.915  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state 3", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:03.288  6268  6268 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video eO3vvdInW5c", source: https://mohammedtex.github.io/ (240)
+12-08 19:07:03.288  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:03.288  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state 3", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:03.525  6268  6268 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
+12-08 19:07:03.678  6268  6268 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video bHss99dPEzQ", source: https://mohammedtex.github.io/ (240)
+12-08 19:07:03.678  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:04.037  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state 3", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:04.047  6268  6268 E chromium: [ERROR:web_contents_delegate.cc(218)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+12-08 19:07:04.048  6268  6268 E chromium: [ERROR:web_contents_delegate.cc(218)] WebContentsDelegate::CheckMediaAccessPermission: Not supported.
+12-08 19:07:04.228  6268  6268 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
+12-08 19:07:04.228  6268  6268 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video 0ClJ-SW2YTA", source: https://mohammedtex.github.io/ (240)
+12-08 19:07:04.228  6268  6268 I chromium: [INFO:CONSOLE(218)] "KIDTV close", source: https://mohammedtex.github.io/ (218)
+12-08 19:07:04.228  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:04.269  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state 5", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:20.556  6432  6432 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-08 19:07:20.558  6432  6432 I AndroidRuntime: Using default boot image
+12-08 19:07:20.558  6432  6432 I AndroidRuntime: Leaving lock profiling enabled
+12-08 19:07:20.613  6432  6432 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 19:07:20.617  6432  6432 D AndroidRuntime: Shutting down VM
+12-08 19:07:20.618  6268  6268 I chromium: [INFO:CONSOLE(211)] "KIDTV play 1", source: https://mohammedtex.github.io/ (211)
+12-08 19:07:20.873  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:20.873  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state 3", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:20.873  6268  6268 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video eO3vvdInW5c", source: https://mohammedtex.github.io/ (240)
+12-08 19:07:20.873  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:20.873  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state 3", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:20.992  6268  6268 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
+12-08 19:07:21.010  6268  6268 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video bHss99dPEzQ", source: https://mohammedtex.github.io/ (240)
+12-08 19:07:21.010  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:21.026  6268  6268 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
+12-08 19:07:21.091  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state 3", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:21.227  6268  6268 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
+12-08 19:07:21.228  6268  6268 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video 0ClJ-SW2YTA", source: https://mohammedtex.github.io/ (240)
+12-08 19:07:21.236  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:21.258  6268  6268 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
+12-08 19:07:21.312  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state 3", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:21.414  6268  6268 I chromium: [INFO:CONSOLE(0)] "ResizeObserver loop limit exceeded", source: https://www.youtube.com/embed/NdiYz20K27Q?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fmohammedtex.github.io&widget_referrer=https%3A%2F%2Fmohammedtex.github.io%2F (0)
+12-08 19:07:21.421  6268  6268 I chromium: [INFO:CONSOLE(240)] "KIDTV error 150 video cQMp_6XyCmg", source: https://mohammedtex.github.io/ (240)
+12-08 19:07:21.427  6268  6268 I chromium: [INFO:CONSOLE(218)] "KIDTV close", source: https://mohammedtex.github.io/ (218)
+12-08 19:07:21.427  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state -1", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:21.476  6268  6268 I chromium: [INFO:CONSOLE(231)] "KIDTV state 5", source: https://mohammedtex.github.io/ (231)
+12-08 19:07:22.202  6449  6449 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-08 19:07:22.203  6449  6449 I AndroidRuntime: Using default boot image
+12-08 19:07:22.203  6449  6449 I AndroidRuntime: Leaving lock profiling enabled
+12-08 19:07:22.254  6449  6449 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 19:07:22.258  6449  6449 D AndroidRuntime: Shutting down VM
+12-08 19:07:25.717  6465  6465 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-08 19:07:25.719  6465  6465 I AndroidRuntime: Using default boot image
+12-08 19:07:25.719  6465  6465 I AndroidRuntime: Leaving lock profiling enabled
+12-08 19:07:25.778  6465  6465 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-08 19:07:25.782  6465  6465 D AndroidRuntime: Shutting down VM

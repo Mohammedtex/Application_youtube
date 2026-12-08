@@ -229,7 +229,7 @@ public class MainActivity extends Activity {
     }
 
     private String origin() {
-        return "https://" + getPackageName();
+        return "https://www.youtube.com";
     }
 
     private int loadGen = 0;
@@ -412,8 +412,8 @@ public class MainActivity extends Activity {
         setupView.bringToFront();
         if (touch()) {
             setupView.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP);
-            setupView.setTextSize(20);
-            setupView.setPadding(dp(16), dp(16), dp(16), dp(16));
+            setupView.setTextSize(15);
+            setupView.setPadding(dp(8), dp(6), dp(8), dp(6));
             showKeypad(null);
         }
     }
@@ -641,7 +641,7 @@ public class MainActivity extends Activity {
             for (final String t : r) {
                 if (t.isEmpty()) {
                     View sp = new View(this);
-                    row.addView(sp, new LinearLayout.LayoutParams(dp(56), dp(44)));
+                    row.addView(sp, new LinearLayout.LayoutParams(dp(52), dp(40)));
                     continue;
                 }
                 String label;
@@ -667,7 +667,7 @@ public class MainActivity extends Activity {
                         keypadPress(t);
                     }
                 });
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(52), dp(44));
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(48), dp(38));
                 lp.setMargins(dp(2), dp(2), dp(2), dp(2));
                 row.addView(b, lp);
             }

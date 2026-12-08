@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chaînes de l'enfant</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:640px;margin:20px auto;padding:0 14px;color:#222}
+textarea{width:100%;height:240px;font-size:16px;box-sizing:border-box}
+input,button{font-size:18px;padding:12px;margin:6px 0;box-sizing:border-box}
+input{width:100%}
+button{width:100%;background:#1565c0;color:#fff;border:0;border-radius:8px}
+#msg{white-space:pre-wrap;margin-top:12px}
+code{background:#eee;padding:2px 4px;border-radius:4px}
+</style>
+</head>
+<body>
+<h2>Chaînes autorisées</h2>
+<p>Entrez le code affiché sur la télé :</p>
+<input id="codeIn" inputmode="numeric" maxlength="4" placeholder="Code à 4 chiffres">
+<button onclick="doLoad()">Ouvrir</button>
+<div id="ed" hidden>
+  <p>Une chaîne par ligne :<br><code>Nom | @identifiant</code><br>
+  On accepte aussi un lien YouTube, un identifiant <code>UC…</code> ou une playlist <code>PL…</code>.</p>
+  <textarea id="txt" placeholder="Exemple :&#10;Alphabet | @SuperSimpleSongs"></textarea>
+  <button onclick="doSave()">Enregistrer</button>
+</div>
+<div id="msg"></div>
+<script>
+async function post(path, data) {
+  const r = await fetch(path, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    body: new URLSearchParams(data)
+  });
+  return r.json();
+}
+async function doLoad() {
+  const j = await post('/load', {code: document.getElementById('codeIn').value});
+  const msg = document.getElementById('msg');
+  if (!j.ok) { msg.textContent = j.error; return; }
+  document.getElementById('txt').value = j.text;
+  document.getElementById('ed').hidden = false;
+  msg.textContent = '';
+}
+async function doSave() {
+  const msg = document.getElementById('msg');
+  msg.textContent = 'Enregistrement…';
+  const j = await post('/save', {code: document.getElementById('codeIn').value, text: document.getElementById('txt').value});
+  msg.textContent = j.ok ? j.report : j.error;
+  if (j.ok && j.text !== undefined) document.getElementById('txt').value = j.text;
+}
+</script>
+</body>
+</html>

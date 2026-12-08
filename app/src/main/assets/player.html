@@ -1,0 +1,73 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#p{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<div id="p"></div>
+<script>
+var SOURCES = __SOURCES__;
+var ORIGIN = "__ORIGIN__";
+var idx = 0, errs = 0, player = null, retry = null;
+
+var tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+
+function onYouTubeIframeAPIReady() {
+  if (!SOURCES.length) return;
+  player = new YT.Player('p', {
+    width: '100%', height: '100%',
+    playerVars: {
+      autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0,
+      modestbranding: 1, iv_load_policy: 3, playsinline: 1,
+      origin: ORIGIN, enablejsapi: 1
+    },
+    events: { onReady: onReady, onStateChange: onState, onError: onError }
+  });
+}
+
+function play(randomStart) {
+  var s = SOURCES[idx];
+  var start = randomStart ? Math.floor(Math.random() * 15) : 0;
+  player.loadPlaylist({ listType: 'playlist', list: s.p, index: start });
+}
+
+function next() {
+  idx = (idx + 1) % SOURCES.length;
+  play(true);
+}
+
+function onReady() {
+  idx = Math.floor(Math.random() * SOURCES.length);
+  play(true);
+}
+
+function onState(e) {
+  if (e.data === YT.PlayerState.PLAYING) {
+    errs = 0;
+    if (retry) { clearTimeout(retry); retry = null; }
+    try { Bridge.status(0, 0); } catch (x) {}
+  } else if (e.data === YT.PlayerState.ENDED) {
+    next();
+  }
+}
+
+function onError(e) {
+  errs++;
+  try { if (errs >= 8) Bridge.status(errs, e.data); } catch (x) {}
+  if (errs >= 8) {
+    if (!retry) retry = setTimeout(function () { retry = null; errs = 0; play(false); }, 30000);
+    return;
+  }
+  if (errs % 3 === 0) next();
+  else { try { player.nextVideo(); } catch (x) { next(); } }
+}
+</script>
+</body>
+</html>

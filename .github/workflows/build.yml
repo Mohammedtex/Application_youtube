@@ -5,6 +5,9 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,3 +30,11 @@ jobs:
         with:
           name: ChaineEnfant-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publier l'APK (lien de téléchargement)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Chaines-Enfant.apk
+          gh release delete apk-latest --cleanup-tag -y || true
+          gh release create apk-latest Chaines-Enfant.apk --title "APK Chaînes Enfant" --notes "Dernière version compilée automatiquement."

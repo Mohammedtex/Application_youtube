@@ -119,6 +119,7 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         buildMenu(root);
+        buildKeypad(root);
         setContentView(root);
 
         if (!prefs.hasSecret()) startSetup();
@@ -171,12 +172,6 @@ public class MainActivity extends Activity {
         web.setFocusable(false);
         web.setFocusableInTouchMode(false);
         web.setBackgroundColor(Color.BLACK);
-        web.setOnTouchListener(new View.OnTouchListener() {
-            @Override
-            public boolean onTouch(View v, android.view.MotionEvent e) {
-                return true;
-            }
-        });
         web.addJavascriptInterface(new Bridge(), "Bridge");
 
         web.setWebViewClient(new WebViewClient() {
@@ -220,6 +215,17 @@ public class MainActivity extends Activity {
                 }
             });
         }
+
+        /** Bouton cadenas (écran tactile) : ouvre le clavier du code secret. */
+        @JavascriptInterface
+        public void lock() {
+            ui.post(new Runnable() {
+                @Override
+                public void run() {
+                    if (mode == PLAY) showKeypad("Code secret parent");
+                }
+            });
+        }
     }
 
     private String origin() {
@@ -230,6 +236,7 @@ public class MainActivity extends Activity {
 
     private void startPlayer() {
         mode = PLAY;
+        hideKeypad();
         setupView.setVisibility(View.GONE);
         final List<Prefs.Source> src = prefs.sources();
         final int gen = ++loadGen;
@@ -369,14 +376,19 @@ public class MainActivity extends Activity {
         if (t == null) return;
         sendToPage(t);
         if (!first) return; // touche maintenue : on navigue, mais ça ne compte pas pour le code secret
+        codeToken(t);
+    }
+
+    private void codeToken(String t) {
         long now = SystemClock.uptimeMillis();
-        if (now - lastKey > 4000) keyBuf.setLength(0);
+        if (now - lastKey > 6000) keyBuf.setLength(0);
         lastKey = now;
         keyBuf.append(t);
         if (keyBuf.length() > CODE_MAX) keyBuf.delete(0, keyBuf.length() - CODE_MAX);
         for (int n = CODE_MIN; n <= CODE_MAX; n++) {
             if (keyBuf.length() >= n && prefs.matches(keyBuf.substring(keyBuf.length() - n))) {
                 keyBuf.setLength(0);
+                hideKeypad();
                 openMenu();
                 return;
             }
@@ -395,9 +407,15 @@ public class MainActivity extends Activity {
         hideBanner();
         web.evaluateJavascript("try{pauseAll()}catch(e){}", null);
         renderSetup("Créez votre code secret.\n\nAppuyez sur " + CODE_MIN + " à " + CODE_MAX
-                + " touches de la télécommande\n(haut, bas, gauche, droite, OK ou chiffres).");
+                + " touches\n(haut, bas, gauche, droite, OK ou chiffres),\npuis attendez quelques secondes.");
         setupView.setVisibility(View.VISIBLE);
         setupView.bringToFront();
+        if (touch()) {
+            setupView.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.TOP);
+            setupView.setTextSize(20);
+            setupView.setPadding(dp(16), dp(16), dp(16), dp(16));
+            showKeypad(null);
+        }
     }
 
     private void renderSetup(String msg) {
@@ -407,6 +425,10 @@ public class MainActivity extends Activity {
     private void setupKey(int kc) {
         String t = token(kc);
         if (t == null) return;
+        setupToken(t);
+    }
+
+    private void setupToken(String t) {
         setupBuf.append(t);
         StringBuilder dots = new StringBuilder();
         for (int i = 0; i < setupBuf.length(); i++) dots.append("● ");
@@ -414,7 +436,7 @@ public class MainActivity extends Activity {
                 + "\n\n" + dots);
         ui.removeCallbacks(setupIdle);
         if (setupBuf.length() >= CODE_MAX) setupStep();
-        else ui.postDelayed(setupIdle, 2500);
+        else ui.postDelayed(setupIdle, touch() ? 4000 : 2500);
     }
 
     private void setupStep() {
@@ -513,6 +535,7 @@ public class MainActivity extends Activity {
 
     private void openMenu() {
         mode = MENU;
+        hideKeypad();
         keyBuf.setLength(0);
         web.evaluateJavascript("try{pauseAll()}catch(e){}", null);
         String code = String.format(Locale.ROOT, "%04d", new SecureRandom().nextInt(10000));
@@ -579,6 +602,116 @@ public class MainActivity extends Activity {
         homeBtn.setText(homeModeOn()
                 ? "Mode lanceur : ACTIVÉ (désactiver)"
                 : "Mode lanceur : désactivé (activer)");
+    }
+
+
+    // ------------------------------------------------------------------ clavier tactile (téléphone)
+
+    private LinearLayout keypad;
+    private TextView keypadTitle;
+    private int keypadCount = 0;
+
+    private boolean touch() {
+        return getPackageManager().hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN);
+    }
+
+    private void buildKeypad(FrameLayout root) {
+        keypad = new LinearLayout(this);
+        keypad.setOrientation(LinearLayout.VERTICAL);
+        keypad.setGravity(Gravity.CENTER);
+        keypad.setBackgroundColor(0xE6000000);
+        keypad.setPadding(dp(12), dp(8), dp(12), dp(8));
+        keypad.setVisibility(View.GONE);
+        keypad.setClickable(true);
+
+        keypadTitle = new TextView(this);
+        keypadTitle.setTextColor(Color.WHITE);
+        keypadTitle.setTextSize(18);
+        keypadTitle.setGravity(Gravity.CENTER);
+        keypad.addView(keypadTitle);
+
+        String[][] rows = {
+                {"", "U", "", "1", "2", "3"},
+                {"L", "O", "R", "4", "5", "6"},
+                {"", "D", "", "7", "8", "9"},
+                {"", "", "", "", "0", "X"}};
+        for (String[] r : rows) {
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER);
+            for (final String t : r) {
+                if (t.isEmpty()) {
+                    View sp = new View(this);
+                    row.addView(sp, new LinearLayout.LayoutParams(dp(56), dp(44)));
+                    continue;
+                }
+                String label;
+                switch (t) {
+                    case "U": label = "▲"; break;
+                    case "D": label = "▼"; break;
+                    case "L": label = "◀"; break;
+                    case "R": label = "▶"; break;
+                    case "O": label = "OK"; break;
+                    case "X": label = "✕"; break;
+                    default: label = t;
+                }
+                Button b = new Button(this);
+                b.setText(label);
+                b.setAllCaps(false);
+                b.setTextSize(16);
+                b.setTextColor(Color.WHITE);
+                b.setBackground(rect(t.equals("X") ? 0xFF8E2424 : 0xFF37474F));
+                b.setPadding(0, 0, 0, 0);
+                b.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        keypadPress(t);
+                    }
+                });
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(52), dp(44));
+                lp.setMargins(dp(2), dp(2), dp(2), dp(2));
+                row.addView(b, lp);
+            }
+            keypad.addView(row);
+        }
+        root.addView(keypad, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
+    }
+
+    private void keypadPress(String t) {
+        if (t.equals("X")) {
+            if (mode == PLAY) {
+                hideKeypad();
+                keyBuf.setLength(0);
+            }
+            return;
+        }
+        if (mode == SETUP) {
+            setupToken(t);
+        } else if (mode == PLAY) {
+            keypadCount++;
+            StringBuilder d = new StringBuilder("Code secret parent\n");
+            for (int i = 0; i < keypadCount; i++) d.append("● ");
+            keypadTitle.setText(d);
+            codeToken(t);
+        }
+    }
+
+    private void showKeypad(String title) {
+        keypadCount = 0;
+        keyBuf.setLength(0);
+        if (title == null) {
+            keypadTitle.setVisibility(View.GONE);
+        } else {
+            keypadTitle.setVisibility(View.VISIBLE);
+            keypadTitle.setText(title);
+        }
+        keypad.setVisibility(View.VISIBLE);
+        keypad.bringToFront();
+    }
+
+    private void hideKeypad() {
+        if (keypad != null) keypad.setVisibility(View.GONE);
     }
 
     // ------------------------------------------------------------------ utilitaires UI

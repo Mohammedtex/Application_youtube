@@ -2,43 +2,58 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#0f0f0f;color:#fff;font-family:sans-serif;overflow:hidden}
-#main{position:absolute;inset:0;overflow:hidden}
-#tabs{position:absolute;top:0;left:0;right:0;height:72px;display:flex;align-items:center;padding:0 32px;gap:14px;background:#0f0f0f;z-index:2;overflow:hidden;white-space:nowrap}
-.tab{padding:10px 24px;border-radius:999px;background:#272727;font-size:24px;flex:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;background:#0f0f0f;color:#fff;font-family:sans-serif;overflow:hidden}
+#main{position:absolute;top:0;left:0;right:0;bottom:0}
+#tabs{position:absolute;top:0;left:0;right:56px;height:64px;padding:12px 16px;background:#0f0f0f;z-index:2;overflow-x:auto;overflow-y:hidden;white-space:nowrap}
+.tab{display:inline-block;padding:8px 20px;margin-right:12px;border-radius:999px;background:#272727;font-size:20px}
 .tab.on{background:#fff;color:#000}
 .tab.f{outline:4px solid #3ea6ff}
-#scroller{position:absolute;top:72px;left:0;right:0;bottom:0;overflow:hidden}
-#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 24px;padding:24px 32px 80px}
-.card{border-radius:12px;padding:6px;transition:transform .1s}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#222;display:block}
-.ttl{margin-top:8px;font-size:20px;line-height:1.25;max-height:2.5em;overflow:hidden}
-.card.f{background:#272727;transform:scale(1.04);outline:4px solid #3ea6ff}
-#empty{padding:64px;font-size:28px;color:#aaa;text-align:center}
-#pl{position:absolute;inset:0;background:#000;display:none}
+#lock{position:absolute;top:10px;right:10px;width:44px;height:44px;line-height:44px;text-align:center;font-size:22px;color:#777;z-index:3}
+#scroller{position:absolute;top:64px;left:0;right:0;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#grid{padding:8px 12px 60px;font-size:0}
+.card{display:inline-block;vertical-align:top;width:25%;padding:8px;font-size:16px}
+.th{position:relative;width:100%;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#222}
+.th img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.ttl{margin-top:8px;font-size:18px;line-height:1.25;max-height:2.5em;overflow:hidden}
+.card.f{background:#272727;border-radius:12px;outline:4px solid #3ea6ff}
+#empty{padding:48px;font-size:24px;color:#aaa;text-align:center}
+#pl{position:absolute;top:0;left:0;right:0;bottom:0;background:#000;display:none}
 #yt{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-#hud{position:absolute;left:0;right:0;bottom:0;padding:28px 40px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:28px;opacity:0;transition:opacity .3s;pointer-events:none}
-#toast{position:absolute;top:90px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);padding:14px 28px;border-radius:10px;font-size:24px;display:none;z-index:5}
+#shield{position:absolute;top:0;left:0;right:0;bottom:0;z-index:2}
+#ctl{position:absolute;left:0;right:0;bottom:0;padding:16px 24px;background:rgba(0,0,0,.8);z-index:3;display:none;text-align:center}
+#ctl div{display:inline-block;margin:0 10px;padding:10px 22px;border-radius:999px;background:#333;font-size:26px}
+#hud{position:absolute;left:0;right:0;top:0;padding:20px 32px;background:rgba(0,0,0,.6);font-size:24px;opacity:0;-webkit-transition:opacity .3s;transition:opacity .3s;pointer-events:none;z-index:3}
+#toast{position:absolute;top:80px;left:10%;right:10%;text-align:center;background:rgba(0,0,0,.85);padding:12px 20px;border-radius:10px;font-size:20px;display:none;z-index:5}
+@media (max-width:900px){.card{width:33.33%}.ttl{font-size:15px}.tab{font-size:16px}}
+@media (max-width:560px){.card{width:50%}}
 </style>
 </head>
 <body>
 <div id="main">
   <div id="tabs"></div>
+  <div id="lock">🔒</div>
   <div id="scroller"><div id="grid"></div><div id="empty" style="display:none"></div></div>
 </div>
-<div id="pl"><div id="yt"></div><div id="hud"></div></div>
+<div id="pl">
+  <div id="yt"></div>
+  <div id="shield"></div>
+  <div id="hud"></div>
+  <div id="ctl"><div id="cBack">⬅</div><div id="cRew">⏪</div><div id="cPlay">⏯</div><div id="cFwd">⏩</div><div id="cNext">⏭</div></div>
+</div>
 <div id="toast"></div>
 <script>
 var DATA = __DATA__;
 var ORIGIN = "__ORIGIN__";
-var tab = 0, zone = 'grid', fi = 0, list = [];
+var tab = 0, zone = 'grid', fi = 0, list = [], usedTouch = false;
 var playing = false, qi = 0, player = null, ytReady = false, pending = null, errs = 0;
-var hudTimer = null, toastTimer = null;
+var hudTimer = null, toastTimer = null, ctlTimer = null;
 function $(id) { return document.getElementById(id); }
-function each(nl, fn) { Array.prototype.forEach.call(nl, fn); }
+function each(nl, fn) { for (var i = 0; i < nl.length; i++) fn(nl[i], i); }
+
+window.onerror = function (m, src, line) { toast('Erreur : ' + m + ' (' + line + ')'); };
 
 var tag = document.createElement('script');
 tag.src = "https://www.youtube.com/iframe_api";
@@ -51,6 +66,7 @@ function renderTabs() {
     var b = document.createElement('div');
     b.className = 'tab' + (i === tab ? ' on' : '');
     b.textContent = n;
+    b.onclick = function () { usedTouch = true; tab = i; fi = 0; zone = 'grid'; renderTabs(); renderGrid(); $('scroller').scrollTop = 0; };
     t.appendChild(b);
   });
 }
@@ -58,31 +74,40 @@ function renderGrid() {
   list = DATA.videos.filter(function (v) { return tab === 0 || v.c === tab - 1; });
   if (list.length > 150) list = list.slice(0, 150);
   var g = $('grid'); g.innerHTML = '';
-  list.forEach(function (v) {
+  list.forEach(function (v, i) {
     var c = document.createElement('div'); c.className = 'card';
+    var th = document.createElement('div'); th.className = 'th';
     var im = document.createElement('img');
     im.src = 'https://i.ytimg.com/vi/' + v.i + '/mqdefault.jpg';
+    th.appendChild(im);
     var t = document.createElement('div'); t.className = 'ttl'; t.textContent = v.t;
-    c.appendChild(im); c.appendChild(t); g.appendChild(c);
+    c.appendChild(th); c.appendChild(t);
+    c.onclick = function () { usedTouch = true; fi = i; playIndex(i); };
+    g.appendChild(c);
   });
   var e = $('empty');
   if (!list.length) {
     e.style.display = 'block';
-    e.textContent = 'Aucune vidéo trouvée. Vérifiez la connexion Internet de la télé.';
+    e.textContent = 'Aucune vidéo pour cette chaîne.';
   } else { e.style.display = 'none'; }
   if (fi >= list.length) fi = Math.max(list.length - 1, 0);
   focus();
 }
 function focus() {
-  each(document.querySelectorAll('.card'), function (c) { c.classList.remove('f'); });
-  each(document.querySelectorAll('.tab'), function (c) { c.classList.remove('f'); });
+  each(document.querySelectorAll('.card.f, .tab.f'), function (c) { c.classList.remove('f'); });
+  if (usedTouch) return;
   if (zone === 'tabs' || !list.length) {
     zone = 'tabs';
     var tb = document.querySelectorAll('.tab')[tab];
-    if (tb) { tb.classList.add('f'); tb.scrollIntoView({inline: 'center'}); }
+    if (tb) { tb.classList.add('f'); tb.scrollIntoView(false); }
   } else {
     var c = document.querySelectorAll('.card')[fi];
-    if (c) { c.classList.add('f'); c.scrollIntoView({block: 'center'}); }
+    if (c) {
+      c.classList.add('f');
+      var sc = $('scroller');
+      var top = c.offsetTop - sc.clientHeight / 2 + c.offsetHeight / 2;
+      sc.scrollTop = Math.max(0, top);
+    }
   }
 }
 function cols() {
@@ -95,7 +120,7 @@ function cols() {
 function toast(m) {
   var t = $('toast'); t.textContent = m; t.style.display = 'block';
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { t.style.display = 'none'; }, 3000);
+  toastTimer = setTimeout(function () { t.style.display = 'none'; }, 4000);
 }
 function hud(text) {
   var h = $('hud'); h.textContent = text; h.style.opacity = 1;
@@ -103,9 +128,11 @@ function hud(text) {
   hudTimer = setTimeout(function () { h.style.opacity = 0; }, 3000);
 }
 
-/* ---------- touches (envoyées par l'application) ---------- */
+/* ---------- télécommande (touches envoyées par l'application) ---------- */
 function K(k) {
+  usedTouch = false;
   if (playing) { playKey(k); return; }
+  if (k === 'B') return;
   if (zone === 'tabs') {
     if (k === 'L' && tab > 0) { tab--; fi = 0; renderTabs(); renderGrid(); }
     else if (k === 'R' && tab < DATA.sources.length) { tab++; fi = 0; renderTabs(); renderGrid(); }
@@ -120,19 +147,36 @@ function K(k) {
   }
   focus();
 }
+function togglePlay() {
+  if (!player || !player.getPlayerState) return;
+  if (player.getPlayerState() === 1) { player.pauseVideo(); hud('⏸  ' + list[qi].t); }
+  else { player.playVideo(); hud('▶  ' + list[qi].t); }
+}
+function seek(d) {
+  if (!player || !player.getCurrentTime) return;
+  player.seekTo(Math.max(0, player.getCurrentTime() + d), true);
+  hud(d < 0 ? '⏪ −10 s' : '⏩ +10 s');
+}
 function playKey(k) {
   if (k === 'B') { closePlayer(); return; }
-  if (!player || !player.getPlayerState) return;
-  if (k === 'O') {
-    var s = player.getPlayerState();
-    if (s === 1) { player.pauseVideo(); hud('⏸  ' + list[qi].t); }
-    else { player.playVideo(); hud('▶  ' + list[qi].t); }
-  } else if (k === 'L') {
-    player.seekTo(Math.max(0, player.getCurrentTime() - 10), true); hud('⏪ −10 s');
-  } else if (k === 'R') {
-    player.seekTo(player.getCurrentTime() + 10, true); hud('⏩ +10 s');
-  }
+  if (k === 'O') togglePlay();
+  else if (k === 'L') seek(-10);
+  else if (k === 'R') seek(10);
 }
+
+/* ---------- tactile ---------- */
+$('lock').onclick = function () { try { Bridge.lock(); } catch (x) {} };
+function showCtl() {
+  $('ctl').style.display = 'block';
+  clearTimeout(ctlTimer);
+  ctlTimer = setTimeout(function () { $('ctl').style.display = 'none'; }, 4000);
+}
+$('shield').onclick = function () { showCtl(); };
+$('cBack').onclick = function () { closePlayer(); };
+$('cRew').onclick = function () { seek(-10); showCtl(); };
+$('cPlay').onclick = function () { togglePlay(); showCtl(); };
+$('cFwd').onclick = function () { seek(10); showCtl(); };
+$('cNext').onclick = function () { nextVideo(); showCtl(); };
 
 /* ---------- lecteur ---------- */
 function onYouTubeIframeAPIReady() { ytReady = true; if (pending && playing) makePlayer(); }
@@ -156,6 +200,7 @@ function loadVideo(id) {
   if (player && player.loadVideoById) { player.loadVideoById(id); return; }
   pending = id;
   if (ytReady && !player) makePlayer();
+  else if (!ytReady) toast('Chargement du lecteur…');
 }
 function playIndex(i) {
   qi = i; playing = true; errs = 0;
@@ -166,6 +211,7 @@ function playIndex(i) {
 function closePlayer() {
   playing = false;
   try { player.stopVideo(); } catch (x) {}
+  $('ctl').style.display = 'none';
   $('pl').style.display = 'none'; $('main').style.display = 'block';
   fi = Math.min(qi, Math.max(list.length - 1, 0)); zone = 'grid';
   focus();
@@ -183,13 +229,9 @@ function onState(e) {
   }
 }
 function onError(e) {
-  if (e.data === 153 || e.data === 152) {
-    try { Bridge.status(8, e.data); } catch (x) {}
-    closePlayer(); return;
-  }
   errs++;
-  if (errs >= 5) { toast('Lecture impossible.'); closePlayer(); return; }
-  toast('Vidéo non disponible, suivante…');
+  if (errs >= 4) { toast('Lecture impossible (erreur YouTube ' + e.data + ').'); closePlayer(); return; }
+  toast('Vidéo non disponible (erreur ' + e.data + '), suivante…');
   nextVideo();
 }
 
@@ -199,6 +241,7 @@ function resumeAll() { if (playing && player && player.playVideo) player.playVid
 
 renderTabs();
 renderGrid();
+if (DATA.failed) toast(DATA.failed + ' chaîne(s) n\'ont pas pu être chargées.');
 </script>
 </body>
 </html>

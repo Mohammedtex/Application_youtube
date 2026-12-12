@@ -1,12 +1,12 @@
 == feed UCLsooMJoIpl_7ux2jvdPB-Q
-200 51561
+200 51560
 15
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
  <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCLsooMJoIpl_7ux2jvdPB-Q"/>
  <id>yt:channel:Lsoo
 == feed UCbCmjCuTUZos6Inko4u57UQ
-200 54466
+200 53775
 15
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
@@ -24,5 +24,9 @@ M7lc1UVf-VE ERR 150
 NdiYz20K27Q ERR 150
 eO3vvdInW5c ERR 150
 dQw4w9WgXcQ OK
+== resolve
+DawoodKidsTV | UClzEuix0DYhYTAgb1_kONpQ | قناة داوود للأطفال - Dawood Kids TV | feed:15
+zadalhorof | UCvr9YT7AwMTxKDqou3e_OUQ | زاد الحروف | feed:15
+%D8%B3%D9%83%D8%B1%D9%88%D9%86%D9%88%D9%86%D8%A7 | UC5nVt3weLPFPWe7mOOAIUnA | Sokr and Nona - سكر و نونا | feed:15
 == thumb
 200

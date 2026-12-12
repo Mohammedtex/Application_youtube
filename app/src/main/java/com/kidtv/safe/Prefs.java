@@ -59,9 +59,16 @@ final class Prefs {
         }
     }
 
+    /** Chaînes proposées tant que le parent n'a rien enregistré (ou a tout vidé). */
+    static final String DEFAULT_SOURCES =
+            "داوود للأطفال\tC\tUClzEuix0DYhYTAgb1_kONpQ\n"
+            + "زاد الحروف\tC\tUCvr9YT7AwMTxKDqou3e_OUQ\n"
+            + "سكر و نونا\tC\tUC5nVt3weLPFPWe7mOOAIUnA\n";
+
     synchronized List<Source> sources() {
         List<Source> out = new ArrayList<>();
         String raw = sp.getString("sources", "");
+        if (raw.trim().isEmpty()) raw = DEFAULT_SOURCES;
         for (String line : raw.split("\n")) {
             String[] p = line.split("\t");
             if (p.length == 3 && (p[1].equals("C") || p[1].equals("P"))) {

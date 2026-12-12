@@ -4,6 +4,7 @@ L'application affiche une grille de vidéos façon YouTube, uniquement avec les 
 Haut/bas/gauche/droite pour naviguer (onglets en haut = une chaîne chacun), OK pour lire,
 OK = pause, gauche/droite = ±10 s, Retour = revenir à la grille.
 Pas de recherche, pas de recommandations, pas de sortie vers YouTube : le retour ne quitte pas l'application.
+Chaînes par défaut : Dawood Kids TV, زاد الحروف, سكر و نونا (modifiables dans le mode parent).
 Les vidéos viennent des flux RSS publics des chaînes (les 15 plus récentes de chacune).
 
 ## Compiler l'APK
